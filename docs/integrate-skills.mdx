@@ -1,38 +1,38 @@
 ---
-title: "Integrate skills into your agent"
-sidebarTitle: "Integrate skills"
-description: "How to add Agent Skills support to your agent or tool."
+title: "将 Skills 集成到您的 Agent 中"
+sidebarTitle: "集成 Skills"
+description: "如何为您的 Agent 或工具添加 Agent Skills 支持。"
 ---
 
-This guide explains how to add skills support to an AI agent or development tool.
+本指南解释了如何为 AI Agent 或开发工具添加 Skills 支持。
 
-## Integration approaches
+## 集成方法
 
-The two main approaches to integrating skills are:
+集成 Skills 的两种主要方法是：
 
-**Filesystem-based agents** operate within a computer environment (bash/unix) and represent the most capable option. Skills are activated when models issue shell commands like `cat /path/to/my-skill/SKILL.md`. Bundled resources are accessed through shell commands.
+**基于文件系统的 Agent** 在计算机环境（bash/unix）中运行，代表了最强大的选项。当模型发出类似 `cat /path/to/my-skill/SKILL.md` 的 Shell 命令时，Skills 会被激活。绑定的资源通过 Shell 命令访问。
 
-**Tool-based agents** function without a dedicated computer environment. Instead, they implement tools allowing models to trigger skills and access bundled assets. The specific tool implementation is up to the developer.
+**基于工具的 Agent** 无需专用计算机环境即可运行。相反，它们实现工具以允许模型触发技能并访问绑定的资源。具体的工具实现由开发人员决定。
 
-## Overview
+## 概览
 
-A skills-compatible agent needs to:
+兼容 Skills 的 Agent 需要：
 
-1. **Discover** skills in configured directories
-2. **Load metadata** (name and description) at startup
-3. **Match** user tasks to relevant skills
-4. **Activate** skills by loading full instructions
-5. **Execute** scripts and access resources as needed
+1.  **发现** 配置目录中的 Skills
+2.  在启动时 **加载元数据**（名称和描述）
+3.  将用户任务与相关 Skills **匹配**
+4.  通过加载完整指令 **激活** Skills
+5.  根据需要 **执行** 脚本并访问资源
 
-## Skill discovery
+## Skill 发现
 
-Skills are folders containing a `SKILL.md` file. Your agent should scan configured directories for valid skills.
+Skills 是包含 `SKILL.md` 文件的文件夹。您的 Agent 应扫描配置的目录以查找有效的 Skills。
 
-## Loading metadata
+## 加载元数据
 
-At startup, parse only the frontmatter of each `SKILL.md` file. This keeps initial context usage low.
+在启动时，仅解析每个 `SKILL.md` 文件的 frontmatter。这可以保持较低的初始上下文使用率。
 
-### Parsing frontmatter
+### 解析 frontmatter
 
 ```
 function parseMetadata(skillPath):
@@ -46,11 +46,11 @@ function parseMetadata(skillPath):
     }
 ```
 
-### Injecting into context
+### 注入上下文
 
-Include skill metadata in the system prompt so the model knows what skills are available. 
+在系统提示词中包含 Skill 元数据，以便模型知道哪些 Skills 可用。
 
-Follow your platform's guidance for system prompt updates. For example, for Claude models, the recommended format uses XML:
+遵循您平台的系统提示词更新指南。例如，对于 Claude 模型，推荐格式使用 XML：
 
 ```xml
 <available_skills>
@@ -67,33 +67,33 @@ Follow your platform's guidance for system prompt updates. For example, for Clau
 </available_skills>
 ```
 
-For filesystem-based agents, include the `location` field with the absolute path to the SKILL.md file. For tool-based agents, the location can be omitted.
+对于基于文件系统的 Agent，包含带有 `SKILL.md` 文件绝对路径的 `location` 字段。对于基于工具的 Agent，可以省略位置。
 
-Keep metadata concise. Each skill should add roughly 50-100 tokens to the context.
+保持元数据简洁。每个 Skill 应向上下文添加大约 50-100 个 Token。
 
-## Security considerations
+## 安全注意事项
 
-Script execution introduces security risks. Consider:
+脚本执行会引入安全风险。请考虑：
 
-- **Sandboxing**: Run scripts in isolated environments
-- **Allowlisting**: Only execute scripts from trusted skills
-- **Confirmation**: Ask users before running potentially dangerous operations
-- **Logging**: Record all script executions for auditing
+-   **沙箱化**：在隔离环境中运行脚本
+-   **白名单**：仅执行来自受信任 Skills 的脚本
+-   **确认**：在运行潜在危险操作之前询问用户
+-   **日志记录**：记录所有脚本执行以进行审计
 
-## Reference implementation
+## 参考实现
 
-The [skills-ref](https://github.com/agentskills/agentskills/tree/main/skills-ref) library provides Python utilities and a CLI for working with skills.
+[skills-ref](https://github.com/agentskills/agentskills/tree/main/skills-ref) 库提供了用于处理 Skills 的 Python 实用程序和 CLI。
 
-For example:
+例如：
 
-**Validate a skill directory:** 
+**验证 Skill 目录：**
 ```
 skills-ref validate <path>
 ```
 
-**Generate `<available_skills>` XML for agent prompts:**
+**为 Agent 提示词生成 `<available_skills>` XML：**
 ```
 skills-ref to-prompt <path>...
 ```
 
-Use the library source code as a reference implementation.
+使用库源代码作为参考实现。

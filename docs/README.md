@@ -1,33 +1,33 @@
-# Agent Skills Documentation
+# Agent Skills 文档
 
-This directory contains the source code for the Agent Skills documentation site, which is built using [Mintlify](https://mintlify.com).
+此目录包含 Agent Skills 文档站点的源代码，该站点使用 [Mintlify](https://mintlify.com) 构建。
 
-## Development
+## 开发
 
-Install the [Mintlify CLI](https://www.npmjs.com/package/mint) to preview your documentation changes locally. To install, use the following command:
+安装 [Mintlify CLI](https://www.npmjs.com/package/mint) 以在本地预览文档更改。要安装，请使用以下命令：
 
 ```
 npm i -g mint
 ```
 
-Run the following command at the root of your documentation, where your `docs.json` is located:
+在文档的根目录下（即 `docs.json` 所在的位置）运行以下命令：
 
 ```
 mint dev
 ```
 
-View your local preview at `http://localhost:3000`.
+在 `http://localhost:3000` 查看本地预览。
 
-## Publishing changes
+## 发布更改
 
-Changes are deployed to production automatically after pushing to the default branch.
+推送到默认分支后，更改将自动部署到生产环境。
 
-## Need help?
+## 需要帮助？
 
-### Troubleshooting
+### 故障排除
 
-- If your dev environment isn't running: Run `mint update` to ensure you have the most recent version of the CLI.
-- If a page loads as a 404: Make sure you are running in a folder with a valid `docs.json`.
+- 如果开发环境未运行：运行 `mint update` 以确保您拥有最新版本的 CLI。
+- 如果页面加载为 404：请确保您在包含有效 `docs.json` 的文件夹中运行。
 
-### Resources
-- [Mintlify documentation](https://mintlify.com/docs)
+### 资源
+- [Mintlify 文档](https://mintlify.com/docs)
